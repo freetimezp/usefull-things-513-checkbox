@@ -9,3 +9,52 @@
 a {
     text-decoration: none;
 }
+
+body {
+    background: #283663;
+}
+
+.box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+label {
+    position: relative;
+    display: inline-block;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+label span {
+    position: relative;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+}
+
+input[type="checkbox"]:checked + label span::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+
+    background: #fff;
+    animation: anim 2s linear infinite;
+}
+
+@keyframes anim {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
